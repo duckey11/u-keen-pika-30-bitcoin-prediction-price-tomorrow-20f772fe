@@ -3,7 +3,7 @@
 
 import os
 
-ENTRY = (
+ENTRY_TEXT = (
     "Bitcoin closes tomorrow at $56,000. Today's 11% crash to $52,000, "
     "lowest since Aug 2024, was panic over post-quantum warnings, not "
     "on-chain damage, and buyers stepped in at $52k. Relief bounce, "
@@ -22,7 +22,7 @@ def main() -> None:
         created = True
     if created:
         os.chmod(OUT_DIR, 0o755)
-    data = ENTRY.encode("utf-8")
+    data = ENTRY_TEXT.encode("utf-8")
     fd = os.open(OUT_PATH, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
     try:
         os.write(fd, data)
